@@ -1,0 +1,6 @@
+# Don't commit build output - CI regenerates it every time
+build/
+*.o
+*.elf
+*.hex
+*.bin

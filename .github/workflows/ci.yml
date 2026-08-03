@@ -1,0 +1,43 @@
+# =============================================================================
+#  This file IS your CI pipeline. GitHub reads it automatically.
+#  Every line is commented so you can see exactly what's happening.
+# =============================================================================
+
+# The name that shows up in the "Actions" tab on GitHub.
+name: CI
+
+# WHEN should the robot run? This is the trigger.
+on:
+  push:                 # every time code is pushed...
+    branches: [main]    # ...to the main branch
+  pull_request:         # and every time someone opens a pull request
+    branches: [main]
+
+# WHAT should it do? A workflow is made of one or more "jobs".
+jobs:
+  build-and-test:                 # <- just a name we chose
+    runs-on: ubuntu-latest        # spin up a fresh Linux machine (free)
+
+    # A job is a list of "steps" run top to bottom on that machine.
+    steps:
+      # Step 1: copy your repo onto the fresh machine.
+      # (This is a prebuilt action GitHub provides; you just use it.)
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      # Step 2: run YOUR build. Same command you'd type by hand.
+      - name: Build
+        run: make
+
+      # Step 3: run your tests. If `make test` exits non-zero,
+      # this step fails and the whole run turns RED.
+      - name: Run tests
+        run: make test
+
+      # Step 4: save the build output so you can download it from
+      # the run's page. This is the "delivery" half of CI/CD.
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: build/
